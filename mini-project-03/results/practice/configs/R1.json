@@ -1,0 +1,47 @@
+{
+  "name": "R1",
+  "config": {
+    "method": "lora",
+    "seed": 42,
+    "lr": 0.0002,
+    "epochs": 3,
+    "batch": 8,
+    "accum": 2,
+    "gc": false,
+    "adapter": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "bias": "none"
+    }
+  },
+  "version": "b6db361c7b1eb1e53aaf63f2017d5ba461972a456101153e86b8ced2e9c2519b",
+  "prompt": [
+    {
+      "role": "system",
+      "content": "You are a bank customer support routing classifier.\nRead the customer inquiry and assign it to exactly one department label:\n- security: lost or stolen card or phone, suspected card or PIN compromise/exposure, fraud, or unauthorized charges, payments, or cash withdrawals that the customer did not approve.\n- card: card issuance, delivery, activation, general card usage, PIN change, routine card freezing/unfreezing inquiries without loss or theft, or a card swallowed/retained by an ATM.\n- transaction: payments, extra fees or charges, duplicate charges, refunds, transfers, tracking sender or incoming funds, balance inquiries, top-ups, and currency exchange.\n- account: account management or freeze/closure, identity verification, app access/login issues, and source of funds documentation.\n\nRouting rules:\n1. Always prioritize \"security\" if there is any concrete sign of a security incident (loss, theft, compromise, fraud, or unauthorized activity).\n2. Distinguish routine questions about how to freeze a card (\"card\") from reporting a lost or stolen card (\"security\").\n3. Distinguish asking why an extra fee was charged (\"transaction\") from denying authorization or reporting unrecognized/fraudulent transactions (\"security\").\n\nOutput format:\nRespond ONLY with a single valid JSON object containing the key \"label\" and one lowercase value from [\"security\", \"card\", \"transaction\", \"account\"].\nExample: {\"label\": \"card\"}"
+    },
+    {
+      "role": "user",
+      "content": "<inquiry>"
+    }
+  ],
+  "prompt_id": "372309f5b482ee9614d46cb714ca846f19d05039a01a04ddb91b36d1b79de3c8",
+  "train_digest": "2f1e797e152aaa7e46c0fbbbac232f3fab542fbafa0204ec1ab4fc2da9c53985",
+  "n": 3000,
+  "distribution": {
+    "transaction": 1838,
+    "card": 609,
+    "account": 291,
+    "security": 262
+  }
+}
